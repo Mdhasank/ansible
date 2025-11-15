@@ -1,0 +1,26 @@
+---
+- name: Install Git, Nginx, clone repo, deploy index.html
+  hosts: all
+  become: yes
+
+  vars:
+    repo_url: "https://github.com/Mdhasank/LinkNest.git"
+    clone_path: "/opt/mywebapp"
+    nginx_html: "/usr/share/nginx/html"
+
+  tasks:
+
+    # Install Git
+    - name: Install Git
+      package:
+        name: git
+        state: present
+
+    # Install Nginx
+    - name: Install Nginx
+      package:
+        name: nginx
+        state: present
+
+    # Start & enable nginx
+    - name: Enable and start Nginx
