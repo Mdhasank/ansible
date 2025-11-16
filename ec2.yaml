@@ -1,0 +1,19 @@
+---
+- name: Create an EC2 instance
+  hosts: localhost
+  connection: local
+  gather_facts: no
+  become: yes
+  tasks:
+    - name: Start an instance with a public IP address
+      amazon.aws.ec2_instance:
+        name: public-compute-instance
+        region: us-east-2
+        vpc_subnet_id: subnet-07a177ecc58ceee44
+        instance_type: t3.micro
+        security_group: default
+        network_interfaces:
+          - assign_public_ip: true
+        image_id: ami-0a627a85fdcfabbaa
+        tags:
+          Name: Testing
