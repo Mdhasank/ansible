@@ -1,0 +1,15 @@
+---
+- name: Create a VPC in AWS
+  hosts: localhost
+  connection: local
+  gather_facts: no
+  tasks:
+    - name: Create a VPC with dedicated tenancy and tags
+      amazon.aws.ec2_vpc_net:
+        name: Module_dev2
+        cidr_block: 10.10.0.0/16
+        region: us-east-2
+        tenancy: dedicated
+        tags:
+          module: ec2_vpc_net
+          this: works
